@@ -1,26 +1,171 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-warm-cream: #FFF9F0;
+  --color-dark-text: #24212D;
+  --color-electric-purple: #7554E8;
+  --color-electric-purple-soft: #E7DEFF;
+  --color-vibrant-orange: #FF8057;
+  --color-vibrant-orange-soft: #FFDBD0;
+  --color-lime: #C9EF72;
+  --color-lime-soft: #EBF9C3;
+  --color-sky-blue: #8CDDF5;
+  --color-sky-blue-soft: #DAF5FF;
+  --color-soft-pink: #FFC6D9;
+  --color-soft-pink-soft: #FFECF0;
+  --color-surface-low: #F6F0E7;
+  --color-surface-container: #E7E2D9;
+  --color-muted: #605C6A;
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Surrounding Interface — Light Theme (Default) */
+  --bg-page: #FFF9F0;
+  --bg-secondary: #F6F0E7;
+  --bg-nav: #FFFFFF;
+  --bg-elevated: #FFF9F0;
+  --bg-soft-lime: #EBF9C3;
+  --bg-soft-sky: #DAF5FF;
+  --tile-sky-bg: #DAF5FF;
+  --tile-sky-text: #24212D;
+  --tile-sky-muted: rgba(36, 33, 45, 0.85);
+  --text-primary: #24212D;
+  --text-secondary: #605C6A;
+  --outline-color: #24212D;
+  --offset-shadow-color: #24212D;
+  --accent-purple: #7554E8;
+  color-scheme: light;
+}
+
+html.dark {
+  /* Surrounding Interface — Google Stitch Digital Playground Dark + #17151F Borders & #E9E1FF Offset Shadows */
+  --bg-page: #14121D;
+  --bg-secondary: #1D1A26;
+  --bg-nav: #24212D;
+  --bg-elevated: #24212D;
+  --bg-soft-lime: #1D1A26;
+  --bg-soft-sky: #1D1A26;
+  --tile-sky-bg: #493477;
+  --tile-sky-text: #FFFFFF;
+  --tile-sky-muted: #FFFFFF;
+  --text-primary: #FFF9F0;
+  --text-secondary: #B8B2C8;
+  --outline-color: #17151F;
+  --offset-shadow-color: #E9E1FF;
+  --accent-purple: #CBBEFF;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Surrounding Nav & Modal Tactile Styling */
+.tactile-nav {
+  border: 2px solid var(--outline-color);
+  box-shadow: 4px 4px 0 var(--offset-shadow-color);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+/* Tile & Card Tactile Styling */
+@layer components {
+  .tactile-card {
+    color: #24212D;
+    border: 2px solid var(--outline-color);
+    box-shadow: 4px 4px 0 var(--offset-shadow-color);
+    transition: transform 200ms cubic-bezier(0.2, 0.9, 0.3, 1.1), box-shadow 200ms cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  }
+
+  .tactile-card-lg {
+    color: #24212D;
+    border: 2px solid var(--outline-color);
+    box-shadow: 6px 6px 0 var(--offset-shadow-color);
+  }
+}
+
+.tactile-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--offset-shadow-color);
+}
+
+.tactile-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--offset-shadow-color);
+}
+
+.tactile-btn {
+  border: 2px solid var(--outline-color);
+  box-shadow: 4px 4px 0 var(--offset-shadow-color);
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease;
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5.5px 5.5px 0 var(--offset-shadow-color);
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1.5px 1.5px 0 var(--offset-shadow-color);
+}
+
+.tactile-chip {
+  border: 2px solid var(--outline-color);
+  box-shadow: 2.5px 2.5px 0 var(--offset-shadow-color);
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease;
+}
+
+.tactile-chip:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 var(--offset-shadow-color);
+}
+
+.tactile-chip:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1px 1px 0 var(--offset-shadow-color);
+}
+
+/* Subtle dot pattern for playground backgrounds */
+.bg-playground-dots {
+  background-image: radial-gradient(#24212D 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html,
+  body,
+  * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tactile-card,
+  .tactile-btn,
+  .tactile-chip {
+    transition: none;
+  }
 }

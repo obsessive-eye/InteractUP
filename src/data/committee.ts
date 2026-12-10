@@ -1,0 +1,157 @@
+import { AccentColor } from "@/types";
+
+export interface CommitteeMember {
+  id: string;
+  name: string;
+  initials: string;
+  designation: "President" | "General Secretary" | "Core Member";
+  group: "National Leadership" | "Core Committee";
+  tenure: string;
+  trait: string;
+  image?: string;
+  accent: AccentColor;
+}
+
+export const NATIONAL_CORE_COMMITTEE: CommitteeMember[] = [
+  {
+    id: "comm-megha",
+    name: "Megha",
+    initials: "MG",
+    designation: "President",
+    group: "National Leadership",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Compassionate guide | Turning ideas into actions!",
+    accent: "purple",
+  },
+  {
+    id: "comm-nayna",
+    name: "Nayna",
+    initials: "NY",
+    designation: "General Secretary",
+    group: "National Leadership",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Stoic | Levelheaded optimistic voice | Resolute leader",
+    accent: "lime",
+  },
+  {
+    id: "comm-farahan",
+    name: "Farahan",
+    initials: "FR",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Curious Initiator | Vocal Visionary",
+    accent: "sky",
+  },
+  {
+    id: "comm-nishita",
+    name: "Nishita",
+    initials: "NS",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Driven Dreamer | Articulate Organizer",
+    accent: "pink",
+  },
+  {
+    id: "comm-indhuja",
+    name: "Indhuja",
+    initials: "IN",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Dynamic Explorer | Tech Catalyst",
+    accent: "orange",
+  },
+  {
+    id: "comm-deven",
+    name: "Deven",
+    initials: "DV",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Resourceful Strategist | Inspiring Collaborator",
+    accent: "lime",
+  },
+  {
+    id: "comm-sai",
+    name: "Sai",
+    initials: "SA",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Meticulous Planner | Operational Anchor",
+    accent: "sky",
+  },
+  {
+    id: "comm-ananya",
+    name: "Ananya",
+    initials: "AN",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Eloquent Communicator | Community Builder",
+    accent: "pink",
+  },
+  {
+    id: "comm-somyaditya",
+    name: "Somyaditya",
+    initials: "SM",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Proactive Networker | Growth Catalyst",
+    image: "/assets/images/committee/somyaditya.png",
+    accent: "purple",
+  },
+  {
+    id: "comm-vedika",
+    name: "Vedika",
+    initials: "VD",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Empathetic Mentor | Creative Thinker",
+    accent: "orange",
+  },
+  {
+    id: "comm-ankur",
+    name: "Ankur",
+    initials: "AK",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Dedicated Student Leader | Empowering Peers",
+    accent: "lime",
+  },
+  {
+    id: "comm-tauheed",
+    name: "Tauheed",
+    initials: "TH",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Active Contributor | Youth Engagement Catalyst",
+    accent: "sky",
+  },
+  {
+    id: "comm-dhruv",
+    name: "Dhruv",
+    initials: "DH",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Strategic Thinker | Initiative Driver",
+    accent: "pink",
+  },
+  {
+    id: "comm-nikhil",
+    name: "Nikhil",
+    initials: "NK",
+    designation: "Core Member",
+    group: "Core Committee",
+    tenure: "Tenure 2026 - 2027",
+    trait: "Energetic | People-oriented | Cultivated mind",
+    accent: "orange",
+  },
+];
