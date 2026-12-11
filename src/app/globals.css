@@ -38,6 +38,11 @@
   --outline-color: #24212D;
   --offset-shadow-color: #24212D;
   --accent-purple: #7554E8;
+  --accent-lime: #C9EF72;
+  --accent-orange: #FF8057;
+  --accent-pink: #FFC6D9;
+  --accent-sky: #8CDDF5;
+  --bg-card: #FFFFFF;
   color-scheme: light;
 }
 
@@ -57,6 +62,11 @@ html.dark {
   --outline-color: #17151F;
   --offset-shadow-color: #E9E1FF;
   --accent-purple: #CBBEFF;
+  --accent-lime: #C9EF72;
+  --accent-orange: #FF8057;
+  --accent-pink: #FFC6D9;
+  --accent-sky: #8CDDF5;
+  --bg-card: #24212D;
   color-scheme: dark;
 }
 

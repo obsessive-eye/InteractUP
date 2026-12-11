@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MessageCircle, ExternalLink, Sparkles } from "lucide-react";
+import { MessageCircle, ExternalLink } from "lucide-react";
 import { AUTHENTIC_LINKS } from "@/data/navigation";
 import { usePlayground } from "@/components/shared/PlaygroundContext";
 
@@ -34,9 +34,8 @@ export function Footer() {
             <button
               type="button"
               onClick={() => openJoinModal("Grab Your Playground Pass")}
-              className="tactile-btn inline-flex items-center gap-2 rounded-full bg-[var(--accent-lime)] px-5 py-2.5 font-display text-sm font-bold text-[#24212D] dark:border-[var(--outline-color)] dark:bg-[#C9EF72] dark:text-[#16141C]"
+              className="tactile-btn inline-flex items-center justify-center rounded-full bg-[var(--accent-lime)] px-5 py-2.5 font-display text-sm font-bold text-[#24212D] dark:border-[var(--outline-color)] dark:bg-[#C9EF72] dark:text-[#16141C]"
             >
-              <Sparkles className="h-4 w-4" />
               JOIN INTERACTUP
             </button>
           </div>

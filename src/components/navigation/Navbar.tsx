@@ -159,7 +159,7 @@ export function Navbar() {
                               href={child.href}
                               aria-current={isChildActive ? "page" : undefined}
                               onClick={() => setOpenDropdown(null)}
-                              className={`group flex items-start justify-between gap-2 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-[var(--accent-lime)] hover:text-[#24212D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7554E8] dark:focus-visible:ring-white ${
+                              className={`group flex items-start justify-between gap-2 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-[var(--accent-lime)] hover:text-[#24212D] dark:hover:bg-[#363340] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7554E8] dark:focus-visible:ring-white ${
                                 isChildActive
                                   ? "dark:text-white"
                                   : "dark:text-[#D1CEDA] dark:hover:text-white dark:focus-visible:text-white"
@@ -328,14 +328,14 @@ export function Navbar() {
                           : "bg-[var(--bg-card)] text-[var(--text-primary)]"
                       }`}
                     >
-                      <span className="flex items-center gap-3">
+                      <span className="flex items-center gap-3 leading-snug">
                         <span
-                          className={`h-3.5 w-3.5 rounded-full border-2 border-[var(--outline-color)] ${
+                          className={`h-3.5 w-3.5 shrink-0 rounded-full border-2 border-[var(--outline-color)] ${
                             dotColors[idx % dotColors.length]
                           }`}
                           aria-hidden="true"
                         />
-                        {group.label}
+                        <span>{group.label}</span>
                       </span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
@@ -362,17 +362,17 @@ export function Navbar() {
                           : "bg-[var(--bg-card)] text-[var(--text-primary)]"
                       }`}
                     >
-                      <span className="flex items-center gap-3">
+                      <span className="flex items-center gap-3 text-left leading-snug">
                         <span
-                          className={`h-3.5 w-3.5 rounded-full border-2 border-[var(--outline-color)] ${
+                          className={`h-3.5 w-3.5 shrink-0 rounded-full border-2 border-[var(--outline-color)] ${
                             dotColors[idx % dotColors.length]
                           }`}
                           aria-hidden="true"
                         />
-                        {group.label}
+                        <span>{group.label}</span>
                         {group.badge && (
                           <span
-                            className={`rounded-full border border-[var(--outline-color)] bg-[var(--accent-orange)] px-2 py-0.5 text-[11px] font-bold text-[#24212D] ${
+                            className={`shrink-0 rounded-full border border-[var(--outline-color)] bg-[var(--accent-orange)] px-2 py-0.5 text-[11px] font-bold text-[#24212D] ${
                               group.badge === "LIVE" ? "dark:border-white dark:text-white" : ""
                             }`}
                           >
@@ -398,14 +398,22 @@ export function Navbar() {
                               href={child.href}
                               aria-current={isChildActive ? "page" : undefined}
                               onClick={() => setMobileOpen(false)}
-                              className={`flex items-center justify-between rounded-xl px-3 py-2.5 font-display text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--accent-lime)] hover:text-[#24212D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7554E8] dark:focus-visible:ring-white ${
+                              className={`flex items-center justify-between rounded-xl px-3 py-2.5 font-display text-sm font-bold transition-colors hover:bg-[var(--accent-lime)] hover:text-[#24212D] dark:hover:bg-[#363340] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7554E8] dark:focus-visible:ring-white ${
                                 isChildActive
-                                  ? "dark:text-white"
-                                  : "dark:text-[#D1CEDA] dark:hover:text-white dark:focus-visible:text-white"
+                                  ? "bg-[var(--accent-lime)] text-[#24212D] dark:bg-[#363340] dark:text-white"
+                                  : "text-[var(--text-primary)] dark:text-[#D1CEDA] dark:hover:text-white dark:focus-visible:text-white"
                               }`}
                             >
-                              <span>{child.label}</span>
-                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span className="flex items-center gap-2.5 leading-snug">
+                                {isChildActive && (
+                                  <span
+                                    className="h-2 w-2 shrink-0 rounded-full bg-[#24212D] dark:bg-[#C9EF72]"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                                <span>{child.label}</span>
+                              </span>
+                              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             </Link>
                           );
                         })}

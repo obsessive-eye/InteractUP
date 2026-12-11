@@ -54,7 +54,7 @@ export default function CommunityPage() {
                   type="button"
                   onClick={() => unlockBadge(badge.id)}
                   className={`tactile-card flex flex-col justify-between rounded-2xl p-5 text-left transition-transform hover:-translate-y-0.5 ${
-                    unlocked ? ACCENT_BG[badge.accent] : "bg-[var(--bg-secondary)]"
+                    unlocked ? ACCENT_BG[badge.accent] : "bg-[#F6F0E7]"
                   }`}
                 >
                   <div>

@@ -188,7 +188,7 @@ export default function ExplorePage() {
                 key={track.id}
                 className="tactile-card rounded-2xl bg-white p-5"
               >
-                <span className="rounded-full border border-[var(--outline-color)] bg-[var(--bg-soft-lime)] px-2.5 py-0.5 font-display text-[11px] font-bold">
+                <span className="rounded-full border border-[var(--outline-color)] bg-[#EBF9C3] px-2.5 py-0.5 font-display text-[11px] font-bold text-[#24212D]">
                   {track.badge}
                 </span>
                 <h3 className="mt-2.5 font-display text-lg font-bold text-[#24212D]">

@@ -71,10 +71,10 @@ export default function EventsPage() {
         <div className="tactile-card-lg rounded-[28px] bg-[var(--bg-soft-lime)] p-7 sm:p-9">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-              <span className="inline-block rounded-full border-2 border-[var(--outline-color)] bg-white px-3 py-0.5 font-display text-xs font-bold uppercase">
+              <span className="inline-block rounded-full border-2 border-[var(--outline-color)] bg-white px-3 py-0.5 font-display text-xs font-bold uppercase text-[#24212D]">
                 Live Hub Console
               </span>
-              <h2 className="mt-2 font-display text-2xl font-bold uppercase text-[#24212D] sm:text-3xl">
+              <h2 className="mt-2 font-display text-2xl font-bold uppercase text-[var(--text-primary)] sm:text-3xl">
                 Announcements &amp; Updates
               </h2>
             </div>
@@ -91,7 +91,7 @@ export default function EventsPage() {
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             <article className="tactile-card rounded-2xl bg-white p-6">
               <div className="flex items-center justify-between gap-2">
-                <span className="rounded-full border border-[var(--outline-color)] bg-[#C9EF72] px-2.5 py-0.5 font-display text-xs font-bold">
+                <span className="rounded-full border border-[var(--outline-color)] bg-[#C9EF72] px-2.5 py-0.5 font-display text-xs font-bold text-[#24212D]">
                   Active Slots
                 </span>
                 <span className="font-display text-xs font-bold text-[#605C6A]">
@@ -117,7 +117,7 @@ export default function EventsPage() {
 
             <article className="tactile-card rounded-2xl bg-white p-6">
               <div className="flex items-center justify-between gap-2">
-                <span className="rounded-full border border-[var(--outline-color)] bg-[#FFC6D9] px-2.5 py-0.5 font-display text-xs font-bold">
+                <span className="rounded-full border border-[var(--outline-color)] bg-[#FFC6D9] px-2.5 py-0.5 font-display text-xs font-bold text-[#24212D]">
                   Community Update
                 </span>
                 <span className="font-display text-xs font-bold text-[#605C6A]">

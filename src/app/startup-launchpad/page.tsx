@@ -102,7 +102,7 @@ export default function StartupLaunchpadPage() {
                     type="button"
                     onClick={() => toggleItem(item)}
                     className={`tactile-card flex w-full items-start gap-3 rounded-2xl p-4 text-left text-sm font-medium transition-colors ${
-                      active ? "bg-[var(--bg-soft-lime)] text-[#24212D]" : "bg-[#FFF9F0] text-[#24212D]"
+                      active ? "bg-[#EBF9C3] text-[#24212D]" : "bg-[#FFF9F0] text-[#24212D]"
                     }`}
                   >
                     <CheckCircle2

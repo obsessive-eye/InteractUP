@@ -75,10 +75,10 @@ export default async function InitiativeDetailPage({
             </p>
 
             <div className="tactile-card mt-6 rounded-2xl bg-[var(--bg-soft-lime)] p-4">
-              <p className="font-display text-xs font-bold uppercase tracking-wider text-[#24212D]">
+              <p className="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                 How to Participate
               </p>
-              <p className="mt-1 text-sm font-medium text-[#24212D]">
+              <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">
                 {initiative.pathway}
               </p>
             </div>
@@ -130,7 +130,7 @@ export default async function InitiativeDetailPage({
                 key={step.step}
                 className={`tactile-card rounded-3xl p-6 ${stepColors[idx % stepColors.length]}`}
               >
-                <span className="inline-block rounded-full border-2 border-[var(--outline-color)] bg-white px-3 py-0.5 font-display text-xs font-bold tabular-nums">
+                <span className="inline-block rounded-full border-2 border-[var(--outline-color)] bg-white px-3 py-0.5 font-display text-xs font-bold tabular-nums text-[#24212D]">
                   STEP {step.step}
                 </span>
                 <h3 className="mt-4 font-display text-xl font-bold text-[#24212D]">

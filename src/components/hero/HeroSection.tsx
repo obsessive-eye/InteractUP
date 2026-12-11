@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Users, ChevronLeft, ChevronRight } from "lucide-react";
-import { HeroPlayground3D } from "./HeroPlayground3D";
+import { HeroDoodles } from "./HeroDoodles";
 
 const HERO_CAROUSEL_SLIDES = [
   {
@@ -43,6 +43,7 @@ export function HeroSection() {
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const playgroundRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isPaused) return;
@@ -150,21 +151,22 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right: Interactive 3D & Sticker Playground Stage */}
+        {/* Right: Interactive Doodle & Sticker Playground Stage */}
         <div className="relative lg:col-span-6">
-          <div className="tactile-card-lg relative min-h-[400px] overflow-hidden rounded-[28px] bg-[#DAF5FF] p-6 dark:bg-[#1F4287] sm:min-h-[470px]">
+          <div
+            ref={playgroundRef}
+            className="tactile-card-lg relative min-h-[400px] overflow-hidden rounded-[28px] bg-[#DAF5FF] p-6 dark:bg-[#1F4287] sm:min-h-[470px]"
+          >
             <div className="bg-playground-dots pointer-events-none absolute inset-0 opacity-15" />
 
-            {/* Three.js 3D geometric playground */}
-            <div className="absolute inset-0">
-              <HeroPlayground3D />
-            </div>
+            {/* Interactive Mouse-Attracted Community Doodles */}
+            <HeroDoodles containerRef={playgroundRef} />
 
             {/* Floating Speech Bubble 1 */}
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="tactile-card relative z-10 inline-flex items-center rounded-2xl bg-white px-4 py-2.5 text-xs font-bold text-[#24212D] -rotate-2 sm:text-sm"
+              className="tactile-card relative z-20 inline-flex items-center rounded-2xl bg-white px-4 py-2.5 text-xs font-bold text-[#24212D] -rotate-2 sm:text-sm"
             >
               <span>&ldquo;Wait, you&apos;re into Theatre &amp; AI too?!&rdquo;</span>
             </motion.div>
@@ -175,7 +177,7 @@ export function HeroSection() {
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
-              className="tactile-card group relative z-10 mx-auto mt-8 w-64 rotate-2 rounded-2xl bg-white p-3 sm:w-72"
+              className="tactile-card group relative z-20 mx-auto mt-8 w-64 rotate-2 rounded-2xl bg-white p-3 sm:w-72"
             >
               <div
                 className="relative h-40 w-full overflow-hidden rounded-xl border-2 border-[var(--outline-color)] bg-[#F6F0E7] sm:h-44"
@@ -269,20 +271,11 @@ export function HeroSection() {
               </div>
             </motion.div>
 
-            {/* Floating Smiley Sticker */}
-            {/* Floating Accent Circle */}
-            <motion.div
-              animate={{ rotate: [-6, 6, -6] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="tactile-card absolute right-5 top-5 z-10 h-14 w-14 rounded-full bg-[#FF8057]  sm:h-16 sm:w-16"
-              aria-hidden="true"
-            />
-
             {/* Floating Bottom Sticker */}
             <motion.div
               animate={{ y: [0, -5, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              className="tactile-card absolute bottom-5 left-5 z-10 flex items-center gap-2.5 rounded-full bg-[#FFC6D9] px-4 py-2 -rotate-1"
+              className="tactile-card absolute bottom-5 left-5 z-20 flex items-center gap-2.5 rounded-full bg-[#FFC6D9] px-4 py-2 -rotate-1"
             >
               <div className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-[var(--outline-color)] bg-white">
                 <Image
@@ -301,7 +294,7 @@ export function HeroSection() {
             {/* Quick action link */}
             <Link
               href="/find-your-circle"
-              className="tactile-btn absolute right-5 bottom-5 z-10 rounded-full bg-[#7554E8] px-4 py-2 font-display text-xs font-bold text-white "
+              className="tactile-btn absolute right-5 bottom-5 z-20 rounded-full bg-[#7554E8] px-4 py-2 font-display text-xs font-bold text-white "
             >
               Find Your Circle →
             </Link>
