@@ -1,3 +1,4 @@
+import { CinematicIntro } from "@/components/intro/CinematicIntro";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { MoodSelectorSection } from "@/components/discovery/MoodSelectorSection";
 import { CommunityWallSection } from "@/components/community/CommunityWallSection";
@@ -11,6 +12,7 @@ import { FinalCtaSection } from "@/components/shared/FinalCtaSection";
 export default function HomePage() {
   return (
     <>
+      <CinematicIntro />
       <HeroSection />
       <MoodSelectorSection />
       <CommunityWallSection />
