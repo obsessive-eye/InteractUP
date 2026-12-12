@@ -7,6 +7,7 @@ import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/footer/Footer";
 import { JoinModal } from "@/components/shared/JoinModal";
 import { CustomCursor } from "@/components/shared/CustomCursor";
+import { Analytics } from "@vercel/analytics/next";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <JoinModal />
           </PlaygroundProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
